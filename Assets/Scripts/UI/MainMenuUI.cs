@@ -50,8 +50,12 @@ namespace NutCrown.UI
             _challenge = UIFactory.Button(Root, "Daily Challenge", UITheme.Pink, new Vector2(370f, 140f), () => Game.PlayDailyChallenge(), "calendar", UITheme.FontSmall);
             UIFactory.Place(_challenge.Rect, new Vector2(0.5f, 0f), new Vector2(195f, 525f), new Vector2(370f, 140f));
             // Countdown to the next daily challenge (local midnight), just under the button.
+            // Dark pill behind it keeps it readable over the colourful 3D nut pile.
+            UnityEngine.UI.Image pill = UIFactory.Image(Root, "ChallengeTimerPill", TextureFactory.RoundedRect, UITheme.Dim, true);
+            pill.raycastTarget = false;
+            UIFactory.Place(pill.rectTransform, new Vector2(0.5f, 0f), new Vector2(195f, 428f), new Vector2(330f, 50f));
             _challengeTimer = UIFactory.Text(Root, "", 30f, UITheme.Yellow, TMPro.TextAlignmentOptions.Center, true, "ChallengeTimer");
-            UIFactory.Place(_challengeTimer.rectTransform, new Vector2(0.5f, 0f), new Vector2(195f, 428f), new Vector2(400f, 46f));
+            UIFactory.Place(_challengeTimer.rectTransform, new Vector2(0.5f, 0f), new Vector2(195f, 428f), new Vector2(330f, 46f));
 
             float y = 330f;
             _daily = UIFactory.RoundButton(Root, "gift", UITheme.Orange, 140f, () => Game.OpenDailyReward(), "Daily");
