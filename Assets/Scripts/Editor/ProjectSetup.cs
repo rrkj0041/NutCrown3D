@@ -88,6 +88,9 @@ namespace NutCrown.EditorTools
         {
             PlayerSettings.companyName = "NutCrown Studio";
             PlayerSettings.productName = "Nut Crown 3D";
+            // No 'Made with Unity' splash: the game shows its own splash screen.
+            PlayerSettings.SplashScreen.show = false;
+            PlayerSettings.SplashScreen.showUnityLogo = false;
             if (string.IsNullOrEmpty(PlayerSettings.bundleVersion) || PlayerSettings.bundleVersion == "0.1")
                 PlayerSettings.bundleVersion = "1.0.0";
 
