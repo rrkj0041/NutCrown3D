@@ -96,6 +96,20 @@ namespace NutCrown.Tests
                 Spec = level.Spec, InitialState = TestUtil.State(2, "ab", "ba"), Solution = new Move[0], Stars = level.Stars
             });
             Assert.IsTrue(stuck.IsStuck);
+            Assert.IsTrue(stuck.IsDeadEnd());
+        }
+
+        [Test]
+        public void DeadEnd_DetectedEvenWhenMovesRemain()
+        {
+            // Legal moves exist, but no sequence of moves can sort this board (found by brute force).
+            var level = TestUtil.Level(TestUtil.State(3, "cbb", "ca", "ca", "ab"), 3);
+            var g = new GameSession(level);
+            Assert.IsFalse(g.IsStuck);
+            Assert.IsTrue(g.IsDeadEnd());
+
+            var fine = new GameSession(TestUtil.Level(TestUtil.State(2, "ab", "ba", ""), 2));
+            Assert.IsFalse(fine.IsDeadEnd());
         }
 
         [Test]

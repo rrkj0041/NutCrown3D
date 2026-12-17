@@ -43,6 +43,8 @@ namespace NutCrown.UI
             { "coins_earned",    new[] { "Coins earned", "Monedas ganadas", "Pièces gagnées", "Münzen verdient", "Moedas ganhas" } },
             { "no_moves",        new[] { "NO MOVES LEFT", "SIN MOVIMIENTOS", "PLUS DE COUPS", "KEINE ZÜGE MEHR", "SEM JOGADAS" } },
             { "no_moves_body",   new[] { "The nuts are stuck. Try again or use a hint!", "Las tuercas están atascadas. ¡Reintenta o usa una pista!", "Les écrous sont bloqués. Réessaie ou utilise un indice !", "Die Muttern stecken fest. Nochmal oder Tipp nutzen!", "As porcas travaram. Tente de novo ou use uma dica!" } },
+            { "game_over",       new[] { "GAME OVER", "FIN DEL JUEGO", "PARTIE TERMINÉE", "SPIEL VORBEI", "FIM DE JOGO" } },
+            { "game_over_body",  new[] { "No moves can solve this anymore. Undo a move or restart!", "Ya no hay solución. ¡Deshaz un movimiento o reinicia!", "Plus de solution possible. Annule un coup ou recommence !", "Keine Lösung mehr möglich. Zug zurücknehmen oder neu starten!", "Não há mais solução. Desfaça uma jogada ou reinicie!" } },
             { "retry",           new[] { "RETRY", "REINTENTAR", "RÉESSAYER", "NOCHMAL", "TENTAR DE NOVO" } },
             { "use_hint",        new[] { "USE HINT", "USAR PISTA", "INDICE", "TIPP NUTZEN", "USAR DICA" } },
             { "menu",            new[] { "MENU", "MENÚ", "MENU", "MENÜ", "MENU" } },

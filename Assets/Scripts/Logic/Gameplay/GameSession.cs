@@ -152,6 +152,20 @@ namespace NutCrown.Gameplay
         /// <summary>True when no useful move exists and the puzzle is not solved (player must undo/restart).</summary>
         public bool IsStuck => !IsComplete && MoveRules.GetUsefulMoves(State).Count == 0;
 
+        /// <summary>
+        /// True when the level can no longer be finished from the current position: either no
+        /// useful move is left, or the solver searched every reachable position without finding a
+        /// solution. If the search runs out of <paramref name="nodeBudget"/> first, the position is
+        /// treated as still solvable (never a false "game over").
+        /// </summary>
+        public bool IsDeadEnd(int nodeBudget = 20000)
+        {
+            if (IsComplete) return false;
+            if (IsStuck) return true;
+            SolveResult r = new PuzzleSolver(nodeBudget, 2).Solve(State);
+            return !r.Solved && !r.Exhausted;
+        }
+
         public int CalculateStars(float elapsedSeconds = float.MaxValue) =>
             StarRatingManager.CalculateStars(MovesUsed, Level.Stars, elapsedSeconds);
     }

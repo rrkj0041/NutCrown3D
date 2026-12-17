@@ -371,6 +371,13 @@ namespace NutCrown.Core
             RestartLevel();
         }
 
+        public void UndoFromFailed()
+        {
+            UI.ClosePopup(UI.Failed);
+            States.Set(GameState.Playing);
+            Puzzle.Undo();
+        }
+
         public void HintFromFailed()
         {
             UI.ClosePopup(UI.Failed);

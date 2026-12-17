@@ -386,7 +386,7 @@ namespace NutCrown.Gameplay
             _busy--;
 
             if (Session.IsComplete) StartCoroutine(Celebrate());
-            else if (Session.IsStuck) StartCoroutine(Tween.Delay(0.35f, () => Stuck?.Invoke()));
+            else if (Session.IsDeadEnd()) StartCoroutine(Tween.Delay(0.35f, () => Stuck?.Invoke()));
         }
 
         private IEnumerator DelayedMove(NutController n, Vector3[] path, float duration, float spin, float delay, Action done)
