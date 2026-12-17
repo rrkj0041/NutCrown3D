@@ -187,6 +187,9 @@ namespace NutCrown.Core
 
         public bool DailyChallengeAvailable => Data.DailyChallengeLastCompletedDate != DateKeys.ToKey(Clock.Now);
 
+        /// <summary>Time until the daily challenge renews (next local midnight).</summary>
+        public System.TimeSpan DailyChallengeRenewsIn => DateKeys.UntilNextDay(Clock.Now);
+
         public void PlayDailyChallenge()
         {
             if (!DailyChallengeAvailable)

@@ -20,6 +20,9 @@ namespace NutCrown.UI
         private UIButton _music;
         private TextMeshProUGUI _title;
         private TextMeshProUGUI _stars;
+        private TextMeshProUGUI _challengeTimer;
+        private float _timerTick;
+        private string _dayKey;
         private float _time;
         private float _lastBack = -10f;
 
@@ -46,6 +49,9 @@ namespace NutCrown.UI
             UIFactory.Place(_levels.Rect, new Vector2(0.5f, 0f), new Vector2(-195f, 525f), new Vector2(370f, 140f));
             _challenge = UIFactory.Button(Root, "Daily Challenge", UITheme.Pink, new Vector2(370f, 140f), () => Game.PlayDailyChallenge(), "calendar", UITheme.FontSmall);
             UIFactory.Place(_challenge.Rect, new Vector2(0.5f, 0f), new Vector2(195f, 525f), new Vector2(370f, 140f));
+            // Countdown to the next daily challenge (local midnight), just under the button.
+            _challengeTimer = UIFactory.Text(Root, "", 30f, UITheme.Yellow, TMPro.TextAlignmentOptions.Center, true, "ChallengeTimer");
+            UIFactory.Place(_challengeTimer.rectTransform, new Vector2(0.5f, 0f), new Vector2(195f, 428f), new Vector2(400f, 46f));
 
             float y = 330f;
             _daily = UIFactory.RoundButton(Root, "gift", UITheme.Orange, 140f, () => Game.OpenDailyReward(), "Daily");
@@ -77,6 +83,8 @@ namespace NutCrown.UI
             _levels.SetText(loc.Get("levels"));
             _challenge.SetText(loc.Get("daily_challenge"));
             _challenge.SetBadge(Game.DailyChallengeAvailable ? "!" : null);
+            _dayKey = NutCrown.Data.DateKeys.ToKey(Game.Clock.Now);
+            UpdateChallengeTimer();
             _daily.Label.text = loc.Get("daily_reward").Split(' ')[0];
             _daily.SetBadge(Game.Daily.CanClaim ? "!" : null);
             _freeCoins.Label.text = loc.Get("free_coins").Split(' ')[0];
@@ -97,6 +105,22 @@ namespace NutCrown.UI
             // Gentle "breathing" on the play button to draw the eye.
             _play.Rect.localScale = Vector3.one * (1f + 0.025f * Mathf.Sin(_time * 3f));
             _coins.SetTarget(Game.Currency.Balance);
+
+            _timerTick += Time.unscaledDeltaTime;
+            if (_timerTick >= 0.25f)
+            {
+                _timerTick = 0f;
+                // A new day renews the challenge: refresh badges as well as the timer.
+                if (NutCrown.Data.DateKeys.ToKey(Game.Clock.Now) != _dayKey) Refresh();
+                else UpdateChallengeTimer();
+            }
+        }
+
+        private void UpdateChallengeTimer()
+        {
+            string time = NutCrown.Data.DateKeys.FormatCountdown(Game.DailyChallengeRenewsIn);
+            string label = Game.DailyChallengeAvailable ? Game.Loc.Get("challenge_ends") : Game.Loc.Get("challenge_next");
+            _challengeTimer.text = label + " " + time;
         }
 
         public override bool OnBack()

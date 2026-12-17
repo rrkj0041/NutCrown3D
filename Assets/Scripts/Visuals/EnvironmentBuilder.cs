@@ -10,9 +10,9 @@ namespace NutCrown.Visuals
     /// </summary>
     public sealed class EnvironmentBuilder
     {
-        public static readonly Color TopColor = new Color(0.30f, 0.13f, 0.52f);
-        public static readonly Color BottomColor = new Color(0.04f, 0.05f, 0.18f);
-        public static readonly Color GlowColor = new Color(0.55f, 0.30f, 0.85f);
+        public static readonly Color TopColor = new Color(0.42f, 0.12f, 0.72f);
+        public static readonly Color BottomColor = new Color(0.05f, 0.07f, 0.28f);
+        public static readonly Color GlowColor = new Color(0.70f, 0.32f, 1.00f);
 
         public Camera Camera { get; private set; }
         public Light KeyLight { get; private set; }
@@ -56,7 +56,7 @@ namespace NutCrown.Visuals
             fillLight.shadows = LightShadows.None;
 
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.62f, 0.55f, 0.85f);
+            RenderSettings.ambientSkyColor = new Color(0.72f, 0.66f, 0.95f);
             RenderSettings.ambientEquatorColor = new Color(0.38f, 0.30f, 0.58f);
             RenderSettings.ambientGroundColor = new Color(0.12f, 0.10f, 0.22f);
             RenderSettings.fog = false;

@@ -241,5 +241,16 @@ namespace NutCrown.Tests
             Assert.IsNull(d["z"]);
             Assert.Throws<FormatException>(() => Util.MiniJson.Deserialize("{\"a\":}"));
         }
+
+        [Test]
+        public void DailyChallengeCountdown_RunsToLocalMidnight()
+        {
+            var now = new DateTime(2026, 12, 17, 21, 30, 15);
+            TimeSpan left = DateKeys.UntilNextDay(now);
+            Assert.AreEqual(new TimeSpan(2, 29, 45), left);
+            Assert.AreEqual("02:29:45", DateKeys.FormatCountdown(left));
+            Assert.AreEqual("24:00:00", DateKeys.FormatCountdown(DateKeys.UntilNextDay(new DateTime(2026, 12, 17))));
+            Assert.AreEqual("00:00:00", DateKeys.FormatCountdown(TimeSpan.FromSeconds(-5)));
+        }
     }
 }

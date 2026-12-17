@@ -52,6 +52,8 @@ namespace NutCrown.UI
             { "bolt_full",       new[] { "That bolt is full", "Ese tornillo está lleno", "Ce boulon est plein", "Diese Schraube ist voll", "Esse parafuso está cheio" } },
             { "free_coins",      new[] { "Free Coins", "Monedas gratis", "Pièces gratuites", "Gratis-Münzen", "Moedas grátis" } },
             { "ad_unavailable",  new[] { "No ad available right now", "No hay anuncios ahora", "Aucune pub disponible", "Gerade keine Werbung", "Nenhum anúncio agora" } },
+            { "challenge_ends",  new[] { "Ends in", "Termina en", "Fin dans", "Endet in", "Termina em" } },
+            { "challenge_next",  new[] { "New in", "Nuevo en", "Nouveau dans", "Neu in", "Novo em" } },
             { "press_back",      new[] { "Press back again to exit", "Pulsa atrás otra vez para salir", "Appuie encore pour quitter", "Nochmal drücken zum Beenden", "Toque voltar de novo para sair" } },
             { "loading",         new[] { "Loading...", "Cargando...", "Chargement...", "Lädt...", "Carregando..." } },
             { "all_complete",    new[] { "All levels complete! More coming soon.", "¡Todos los niveles completos!", "Tous les niveaux terminés !", "Alle Level geschafft!", "Todos os níveis concluídos!" } },
