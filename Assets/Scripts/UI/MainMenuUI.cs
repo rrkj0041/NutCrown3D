@@ -39,6 +39,10 @@ namespace NutCrown.UI
             TextMeshProUGUI sub = UIFactory.Heading(Root, "3D", UITheme.FontTitle, Color.white);
             UIFactory.Place(sub.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -360f), new Vector2(300f, 100f));
 
+            // Pill keeps the star count readable when the spinning crown passes behind it.
+            UnityEngine.UI.Image starPill = UIFactory.Image(Root, "StarsPill", TextureFactory.RoundedRect, UITheme.Dim, true);
+            starPill.raycastTarget = false;
+            UIFactory.Place(starPill.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -440f), new Vector2(360f, 56f));
             _stars = UIFactory.Text(Root, "", UITheme.FontSmall, UITheme.TextSoft);
             UIFactory.Place(_stars.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -440f), new Vector2(700f, 60f));
 
