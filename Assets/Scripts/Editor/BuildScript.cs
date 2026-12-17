@@ -24,6 +24,43 @@ namespace NutCrown.EditorTools
         [MenuItem("Nut Crown/Build Android App Bundle (AAB, release)", priority = 21)]
         public static void BuildAndroidAab() => Build(true);
 
+        /// <summary>
+        /// Windows desktop build: a portrait 540x960 resizable window, mouse acts as touch.
+        /// Output: Builds/Windows/NutCrown3D.exe (ship the whole folder, not just the .exe).
+        /// </summary>
+        [MenuItem("Nut Crown/Build Windows (PC)", priority = 30)]
+        public static void BuildWindows()
+        {
+            ProjectSetup.ConfigurePlayer();
+            if (!File.Exists(ProjectSetup.ScenePath)) ProjectSetup.Run();
+
+            PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+            PlayerSettings.defaultScreenWidth = 540;
+            PlayerSettings.defaultScreenHeight = 960;
+            PlayerSettings.resizableWindow = true;
+            PlayerSettings.runInBackground = false;
+
+            const string dir = "Builds/Windows";
+            Directory.CreateDirectory(dir);
+            var options = new BuildPlayerOptions
+            {
+                scenes = new[] { ProjectSetup.ScenePath },
+                locationPathName = Path.Combine(dir, "NutCrown3D.exe"),
+                target = BuildTarget.StandaloneWindows64,
+                options = BuildOptions.None
+            };
+            BuildReport report = BuildPipeline.BuildPlayer(options);
+            if (report.summary.result == BuildResult.Succeeded)
+            {
+                Debug.Log($"[NutCrown] Windows build succeeded: {options.locationPathName}");
+            }
+            else
+            {
+                Debug.LogError($"[NutCrown] Windows build {report.summary.result} with {report.summary.totalErrors} error(s).");
+                if (Application.isBatchMode) EditorApplication.Exit(1);
+            }
+        }
+
         private static void Build(bool appBundle)
         {
             ProjectSetup.ConfigurePlayer();
