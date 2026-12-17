@@ -1,0 +1,27 @@
+{
+    "name": "NutCrown.Editor",
+    "rootNamespace": "NutCrown.EditorTools",
+    "references": [
+        "NutCrown.Logic",
+        "NutCrown.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.render-pipelines.universal",
+            "expression": "",
+            "define": "NUTCROWN_URP"
+        }
+    ],
+    "noEngineReferences": false
+}

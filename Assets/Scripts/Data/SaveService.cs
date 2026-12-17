@@ -1,0 +1,57 @@
+using UnityEngine;
+
+namespace NutCrown.Data
+{
+    /// <summary>
+    /// Owns the live <see cref="PlayerData"/> and decides when to write it: changes mark the
+    /// data dirty and it is flushed shortly after, plus on pause/quit (Android may kill a
+    /// backgrounded app without calling OnApplicationQuit).
+    /// </summary>
+    public sealed class SaveService : MonoBehaviour
+    {
+        private SaveSystem _saveSystem;
+        private bool _dirty;
+        private float _dirtySince;
+        private const float FlushDelay = 0.75f;
+
+        public PlayerData Data { get; private set; }
+
+        public void Initialize(ISaveStorage storage)
+        {
+            _saveSystem = new SaveSystem(storage);
+            Data = _saveSystem.Load();
+            if (_saveSystem.LastLoadSource == LoadSource.Backup)
+                Debug.LogWarning("[NutCrown] " + _saveSystem.LastError);
+            Debug.Log($"[NutCrown] Save loaded from {_saveSystem.LastLoadSource}: {SaveSystem.Describe(Data)}");
+            if (_saveSystem.LastLoadSource == LoadSource.NewPlayer) SaveNow();
+        }
+
+        public void MarkDirty()
+        {
+            if (!_dirty) _dirtySince = Time.unscaledTime;
+            _dirty = true;
+        }
+
+        public void SaveNow()
+        {
+            if (Data == null || _saveSystem == null) return;
+            if (!_saveSystem.Save(Data)) Debug.LogError("[NutCrown] Save failed: " + _saveSystem.LastError);
+            _dirty = false;
+        }
+
+        private void Update()
+        {
+            if (_dirty && Time.unscaledTime - _dirtySince > FlushDelay) SaveNow();
+        }
+
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused && _dirty) SaveNow();
+        }
+
+        private void OnApplicationQuit()
+        {
+            if (_dirty) SaveNow();
+        }
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "name": "NutCrown.Runtime",
+    "rootNamespace": "NutCrown",
+    "references": [
+        "NutCrown.Logic",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.render-pipelines.universal",
+            "expression": "",
+            "define": "NUTCROWN_URP"
+        }
+    ],
+    "noEngineReferences": false
+}
