@@ -10,11 +10,18 @@ namespace NutCrown.Data
     [Serializable]
     public sealed class PlayerData
     {
-        public const int CurrentVersion = 2;
+        public const int CurrentVersion = 3;
+        public const int MaxLives = 9;
         public const int StartingCoins = 100;
 
         public int Version = CurrentVersion;
         public long Coins = StartingCoins;
+        /// <summary>Premium currency (gems / diamonds). Changed only through GemManager.</summary>
+        public int Gems;
+        /// <summary>Lives (0..MaxLives). One regenerates every hour; see LivesManager.</summary>
+        public int Lives = MaxLives;
+        /// <summary>Unix seconds from which the next life is counted (0 = full).</summary>
+        public long LivesTimerStartUnix;
         /// <summary>Highest level the player may start (1-based).</summary>
         public int HighestUnlockedLevel = 1;
         /// <summary>Best star rating per completed level (level number -> 1..3).</summary>

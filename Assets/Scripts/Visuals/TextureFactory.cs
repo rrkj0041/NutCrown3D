@@ -318,6 +318,68 @@ namespace NutCrown.Visuals
             return c.ToTexture("Coin");
         }));
 
+        /// <summary>Faceted blue diamond: the premium "gem" currency.</summary>
+        public static Sprite GemSprite => ToSprite(Get("gem", () =>
+        {
+            var c = new SdfCanvas(128, 128);
+            Vector2[] shape = GemOutline();
+            c.Draw((x, y) => SdfCanvas.Polygon(x, y, shape) - 4f, new Color(0.05f, 0.25f, 0.62f));
+            c.Draw((x, y) => SdfCanvas.Polygon(x, y, shape), new Color(0.20f, 0.62f, 1f));
+            // Lighter crown (top band) and facet lines.
+            Vector2[] crown = { new Vector2(22, 86), new Vector2(42, 106), new Vector2(86, 106), new Vector2(106, 86) };
+            c.Draw((x, y) => SdfCanvas.Polygon(x, y, crown), new Color(0.55f, 0.88f, 1f));
+            Color facet = new Color(0.10f, 0.40f, 0.85f);
+            c.Draw((x, y) => SdfCanvas.Segment(x, y, 22, 86, 106, 86, 2.5f), facet);
+            c.Draw((x, y) => SdfCanvas.Segment(x, y, 46, 86, 64, 16, 2.5f), facet);
+            c.Draw((x, y) => SdfCanvas.Segment(x, y, 82, 86, 64, 16, 2.5f), facet);
+            c.Draw((x, y) => SdfCanvas.Segment(x, y, 42, 106, 46, 86, 2.5f), facet);
+            c.Draw((x, y) => SdfCanvas.Segment(x, y, 64, 106, 46, 86, 2f), facet);
+            c.Draw((x, y) => SdfCanvas.Segment(x, y, 64, 106, 82, 86, 2f), facet);
+            c.Draw((x, y) => SdfCanvas.Segment(x, y, 86, 106, 82, 86, 2.5f), facet);
+            c.Draw((x, y) => SdfCanvas.Circle(x, y, 44, 94, 6), new Color(1f, 1f, 1f, 0.85f));
+            return c.ToTexture("Gem");
+        }));
+
+        private static Vector2[] GemOutline() => new[]
+        {
+            new Vector2(22, 86), new Vector2(42, 106), new Vector2(86, 106), new Vector2(106, 86), new Vector2(64, 16)
+        };
+
+        /// <summary>Glossy red heart: lives.</summary>
+        public static Sprite HeartSprite => ToSprite(Get("heart", () =>
+        {
+            var c = new SdfCanvas(128, 128);
+            c.Draw((x, y) => HeartSdf(x, y) - 4f, new Color(0.62f, 0.05f, 0.16f));
+            c.Draw(HeartSdf, new Color(1f, 0.22f, 0.36f));
+            c.Draw((x, y) => SdfCanvas.Circle(x, y, 42, 86, 9), new Color(1f, 1f, 1f, 0.75f));
+            return c.ToTexture("Heart");
+        }));
+
+        private static float HeartSdf(float x, float y)
+        {
+            float a = SdfCanvas.Circle(x, y, 44, 80, 27);
+            float b = SdfCanvas.Circle(x, y, 84, 80, 27);
+            float t = SdfCanvas.Polygon(x, y, new[] { new Vector2(19, 72), new Vector2(64, 14), new Vector2(109, 72), new Vector2(64, 88) });
+            return Mathf.Min(Mathf.Min(a, b), t);
+        }
+
+        /// <summary>Wooden treasure chest with gold bands.</summary>
+        public static Sprite ChestSprite => ToSprite(Get("chest", () =>
+        {
+            var c = new SdfCanvas(128, 128);
+            Color dark = new Color(0.36f, 0.18f, 0.08f);
+            c.Draw((x, y) => SdfCanvas.RoundedBox(x, y, 64, 46, 52, 32, 6) - 3f, dark);
+            c.Draw((x, y) => SdfCanvas.RoundedBox(x, y, 64, 46, 52, 32, 6), new Color(0.70f, 0.40f, 0.18f));
+            c.Draw((x, y) => SdfCanvas.RoundedBox(x, y, 64, 88, 52, 16, 12) - 3f, dark);
+            c.Draw((x, y) => SdfCanvas.RoundedBox(x, y, 64, 88, 52, 16, 12), new Color(0.84f, 0.52f, 0.24f));
+            Color gold = new Color(1f, 0.80f, 0.20f);
+            c.Draw((x, y) => SdfCanvas.RoundedBox(x, y, 30, 62, 7, 50, 2), gold);
+            c.Draw((x, y) => SdfCanvas.RoundedBox(x, y, 98, 62, 7, 50, 2), gold);
+            c.Draw((x, y) => SdfCanvas.RoundedBox(x, y, 64, 72, 13, 15, 4), gold);
+            c.Draw((x, y) => SdfCanvas.Circle(x, y, 64, 70, 4), dark);
+            return c.ToTexture("Chest");
+        }));
+
         /// <summary>Golden crown logo used on the splash screen and title.</summary>
         public static Sprite CrownLogo => ToSprite(Get("crownlogo", () =>
         {
@@ -496,6 +558,20 @@ namespace NutCrown.Visuals
                             float cx = 40 + col * 48, cy = 40 + r * 48;
                             c.Draw((x, y) => SdfCanvas.RoundedBox(x, y, cx, cy, 19, 19, 6), w);
                         }
+                    break;
+                case "trophy":
+                    c.Draw((x, y) => SdfCanvas.RoundedBox(x, y, 64, 82, 30, 30, 14), w);
+                    c.Draw((x, y) => SdfCanvas.Ring(x, y, 34, 88, 14, 7), w);
+                    c.Draw((x, y) => SdfCanvas.Ring(x, y, 94, 88, 14, 7), w);
+                    c.Draw((x, y) => SdfCanvas.RoundedBox(x, y, 64, 112, 34, 6, 3), w);
+                    c.Draw((x, y) => SdfCanvas.RoundedBox(x, y, 64, 42, 8, 14, 2), w);
+                    c.Draw((x, y) => SdfCanvas.RoundedBox(x, y, 64, 22, 30, 8, 4), w);
+                    break;
+                case "heart":
+                    c.Draw(HeartSdf, w);
+                    break;
+                case "gem":
+                    c.Draw((x, y) => SdfCanvas.Polygon(x, y, GemOutline()), w);
                     break;
                 default:
                     c.Draw((x, y) => SdfCanvas.Circle(x, y, 64, 64, 40), w);

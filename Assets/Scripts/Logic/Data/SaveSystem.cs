@@ -43,6 +43,7 @@ namespace NutCrown.Data
         public const string PrimaryFile = "nutcrown_save.json";
         public const string BackupFile = "nutcrown_save.bak.json";
         public const long MaxCoins = 999_999_999;
+        public const int MaxGems = 999_999;
         private const string Salt = "NutCrown3D::v2::salt";
 
         private readonly ISaveStorage _storage;
@@ -160,12 +161,24 @@ namespace NutCrown.Data
                 d.Remove("unlocked");
                 v = 2;
             }
+            if (v == 2)
+            {
+                // v3 added gems and lives: existing players start with full lives and no gems.
+                if (!d.ContainsKey("gems")) d["gems"] = 0L;
+                if (!d.ContainsKey("lives")) d["lives"] = (long)PlayerData.MaxLives;
+                v = 3;
+            }
         }
 
         private static void Sanitize(PlayerData d)
         {
             if (d.Coins < 0) d.Coins = 0;
             if (d.Coins > MaxCoins) d.Coins = MaxCoins;
+            if (d.Gems < 0) d.Gems = 0;
+            if (d.Gems > MaxGems) d.Gems = MaxGems;
+            if (d.Lives < 0) d.Lives = 0;
+            if (d.Lives > PlayerData.MaxLives) d.Lives = PlayerData.MaxLives;
+            if (d.LivesTimerStartUnix < 0) d.LivesTimerStartUnix = 0;
             if (d.HighestUnlockedLevel < 1) d.HighestUnlockedLevel = 1;
             var fixedStars = new Dictionary<int, int>();
             foreach (KeyValuePair<int, int> kv in d.LevelStars)
@@ -215,6 +228,9 @@ namespace NutCrown.Data
             return new Dictionary<string, object>
             {
                 { "coins", d.Coins },
+                { "gems", d.Gems },
+                { "lives", d.Lives },
+                { "livesTimer", d.LivesTimerStartUnix },
                 { "highestUnlocked", d.HighestUnlockedLevel },
                 { "stars", stars },
                 { "claimed", claimed },
@@ -248,6 +264,9 @@ namespace NutCrown.Data
             var p = new PlayerData
             {
                 Coins = MiniJson.GetLong(d, "coins", PlayerData.StartingCoins),
+                Gems = MiniJson.GetInt(d, "gems", 0),
+                Lives = MiniJson.GetInt(d, "lives", PlayerData.MaxLives),
+                LivesTimerStartUnix = MiniJson.GetLong(d, "livesTimer", 0),
                 HighestUnlockedLevel = MiniJson.GetInt(d, "highestUnlocked", 1),
                 DailyRewardLastClaimDate = MiniJson.GetString(d, "dailyLast", ""),
                 DailyRewardStreak = MiniJson.GetInt(d, "dailyStreak", 0),

@@ -39,6 +39,8 @@ namespace NutCrown.UI
         public SettingsUI Settings { get; private set; }
         public DailyRewardUI DailyReward { get; private set; }
         public InfoPanelUI InfoPanel { get; private set; }
+        public LivesUI LivesPopup { get; private set; }
+        public AchievementsUI Achievements { get; private set; }
 
         public void Build(GameManager game)
         {
@@ -78,6 +80,8 @@ namespace NutCrown.UI
             Settings = AddScreen<SettingsUI>("Settings");
             DailyReward = AddScreen<DailyRewardUI>("DailyReward");
             InfoPanel = AddScreen<InfoPanelUI>("InfoPanel");
+            LivesPopup = AddScreen<LivesUI>("Lives");
+            Achievements = AddScreen<AchievementsUI>("Achievements");
 
             // Overlay layer for flying coins, toasts and fades (always on top, full screen).
             _overlayRoot = UIFactory.Rect("Overlay", canvasGo.transform);

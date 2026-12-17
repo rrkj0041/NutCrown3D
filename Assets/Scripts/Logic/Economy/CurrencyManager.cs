@@ -11,6 +11,7 @@ namespace NutCrown.Economy
         DailyChallenge,
         RewardedAd,
         DoubleReward,
+        Chest,
         Debug
     }
 

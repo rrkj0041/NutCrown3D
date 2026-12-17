@@ -21,6 +21,10 @@ namespace NutCrown.UI
         private RectTransform _starRow;
         private TextMeshProUGUI _coinsEarned;
         private TextMeshProUGUI _details;
+        private RectTransform _gemRow;
+        private TextMeshProUGUI _gemsEarned;
+        private TextMeshProUGUI _chestLine;
+        private Image _chest;
         private CoinCounter _balance;
         private UIButton _continue;
         private UIButton _double;
@@ -58,8 +62,8 @@ namespace NutCrown.UI
             UIFactory.Stretch(_sparkleRoot);
 
             // Reward card at the bottom
-            _card = UIFactory.Panel(Root, new Vector2(900f, 640f), UITheme.PanelTop, UITheme.PanelBottom, "Card");
-            UIFactory.Place(_card, new Vector2(0.5f, 0f), new Vector2(0f, 400f), new Vector2(900f, 640f));
+            _card = UIFactory.Panel(Root, new Vector2(900f, 760f), UITheme.PanelTop, UITheme.PanelBottom, "Card");
+            UIFactory.Place(_card, new Vector2(0.5f, 0f), new Vector2(0f, 450f), new Vector2(900f, 760f));
             PopTarget = _card;
 
             Image coin = UIFactory.Image(_card, "Coin", TextureFactory.CoinSprite, Color.white);
@@ -70,6 +74,20 @@ namespace NutCrown.UI
 
             _details = UIFactory.Text(_card, "", UITheme.FontSmall, Color.white);
             UIFactory.Place(_details.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -215f), new Vector2(820f, 60f));
+
+            // Gems earned (3-star gem, treasure chest, daily challenge) and the chest line.
+            _gemRow = UIFactory.Rect("GemRow", _card);
+            UIFactory.Place(_gemRow, new Vector2(0.5f, 1f), new Vector2(0f, -290f), new Vector2(400f, 80f));
+            Image gem = UIFactory.Image(_gemRow, "Gem", TextureFactory.GemSprite, Color.white);
+            UIFactory.Place(gem.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-70f, 0f), new Vector2(80f, 80f));
+            _gemsEarned = UIFactory.Heading(_gemRow, "+0", UITheme.FontLarge, Color.white);
+            _gemsEarned.alignment = TextAlignmentOptions.Left;
+            UIFactory.Place(_gemsEarned.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(80f, 0f), new Vector2(220f, 80f));
+
+            _chest = UIFactory.Image(_card, "Chest", TextureFactory.ChestSprite, Color.white);
+            UIFactory.Place(_chest.rectTransform, new Vector2(0.5f, 1f), new Vector2(-300f, -365f), new Vector2(90f, 90f));
+            _chestLine = UIFactory.Text(_card, "", UITheme.FontSmall, UITheme.Yellow);
+            UIFactory.Place(_chestLine.rectTransform, new Vector2(0.5f, 1f), new Vector2(40f, -365f), new Vector2(620f, 60f));
 
             _continue = UIFactory.Button(_card, "CONTINUE", UITheme.Green, new Vector2(620f, 160f), OnContinue, null, UITheme.FontTitle);
             UIFactory.Place(_continue.Rect, new Vector2(0.5f, 0f), new Vector2(0f, 250f), new Vector2(620f, 160f));
@@ -95,6 +113,17 @@ namespace NutCrown.UI
             _coinsEarned.text = "+0";
             string bonus = _result.Reward.StarBonusCoins > 0 ? $"  (+{_result.Reward.StarBonusCoins} 3-star bonus)" : "";
             _details.text = $"{Game.Loc.Get("moves")} {_result.Moves}{bonus}";
+            int gems = _result.TotalGems;
+            _gemRow.gameObject.SetActive(gems > 0);
+            _gemsEarned.text = "+" + gems;
+            bool chest = _result.Reward.ChestOpened;
+            _chest.gameObject.SetActive(chest);
+            _chestLine.gameObject.SetActive(chest);
+            if (chest)
+            {
+                string gemPart = _result.Reward.ChestGems > 0 ? $" + {_result.Reward.ChestGems} {Game.Loc.Get("gems")}" : "";
+                _chestLine.text = $"{Game.Loc.Get("chest_opened")}  +{_result.Reward.ChestCoins}{gemPart}";
+            }
             for (int i = 0; i < 3; i++)
             {
                 _stars[i].sprite = TextureFactory.StarEmptySprite;
@@ -139,6 +168,8 @@ namespace NutCrown.UI
             {
                 _coinsEarned.text = _result.IsDailyChallenge ? "+0" : "+0";
             }
+            if (_result.TotalGems > 0) StartCoroutine(Tween.Punch(_gemRow, 0.25f, 0.4f));
+            if (_result.Reward.ChestOpened) StartCoroutine(Tween.Punch(_chest.rectTransform, 0.35f, 0.5f));
             _continue.SetInteractable(true);
             StartCoroutine(Tween.Punch(_continue.Rect, 0.12f, 0.3f));
             _sequence = null;

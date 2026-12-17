@@ -11,6 +11,10 @@ namespace NutCrown.UI
     public sealed class MainMenuUI : UIScreen
     {
         private CoinCounter _coins;
+        private CoinCounter _gems;
+        private TextMeshProUGUI _livesCount;
+        private TextMeshProUGUI _livesTimer;
+        private UIButton _trophies;
         private UIButton _play;
         private UIButton _levels;
         private UIButton _challenge;
@@ -31,6 +35,10 @@ namespace NutCrown.UI
         protected override void Build()
         {
             _coins = UIFactory.CoinPill(Root, new Vector2(0f, 1f), new Vector2(40f, -40f));
+            _gems = UIFactory.IconPill(Root, new Vector2(0f, 1f), new Vector2(356f, -40f), TextureFactory.GemSprite, 220f);
+            var lives = UIFactory.LivesPill(Root, new Vector2(0f, 1f), new Vector2(592f, -40f), () => Game.OpenLives(), 270f);
+            _livesCount = lives.count;
+            _livesTimer = lives.timer;
             UIButton settings = UIFactory.RoundButton(Root, "gear", UITheme.Purple, 120f, () => Game.OpenSettings());
             UIFactory.Place(settings.Rect, new Vector2(1f, 1f), new Vector2(-40f, -40f), new Vector2(120f, 120f), new Vector2(1f, 1f));
 
@@ -63,19 +71,32 @@ namespace NutCrown.UI
 
             float y = 330f;
             _daily = UIFactory.RoundButton(Root, "gift", UITheme.Orange, 140f, () => Game.OpenDailyReward(), "Daily");
-            UIFactory.Place(_daily.Rect, new Vector2(0.5f, 0f), new Vector2(-330f, y), new Vector2(140f, 140f));
+            UIFactory.Place(_daily.Rect, new Vector2(0.5f, 0f), new Vector2(-420f, y), new Vector2(140f, 140f));
             _freeCoins = UIFactory.RoundButton(Root, "video", UITheme.Purple, 140f, () => Game.WatchAdForCoins(), "Coins");
-            UIFactory.Place(_freeCoins.Rect, new Vector2(0.5f, 0f), new Vector2(-110f, y), new Vector2(140f, 140f));
+            UIFactory.Place(_freeCoins.Rect, new Vector2(0.5f, 0f), new Vector2(-210f, y), new Vector2(140f, 140f));
             _sound = UIFactory.RoundButton(Root, "sound", UITheme.Blue, 140f, () => { Game.SetSound(!Game.Data.Settings.SoundOn); Refresh(); }, "Sound");
-            UIFactory.Place(_sound.Rect, new Vector2(0.5f, 0f), new Vector2(110f, y), new Vector2(140f, 140f));
+            UIFactory.Place(_sound.Rect, new Vector2(0.5f, 0f), new Vector2(210f, y), new Vector2(140f, 140f));
             _music = UIFactory.RoundButton(Root, "music", UITheme.Blue, 140f, () => { Game.SetMusic(!Game.Data.Settings.MusicOn); Refresh(); }, "Music");
-            UIFactory.Place(_music.Rect, new Vector2(0.5f, 0f), new Vector2(330f, y), new Vector2(140f, 140f));
+            UIFactory.Place(_music.Rect, new Vector2(0.5f, 0f), new Vector2(420f, y), new Vector2(140f, 140f));
+            _trophies = UIFactory.RoundButton(Root, "trophy", UITheme.Yellow, 140f, () => Game.OpenAchievements(), "Trophies");
+            UIFactory.Place(_trophies.Rect, new Vector2(0.5f, 0f), new Vector2(0f, y), new Vector2(140f, 140f));
+        }
+
+        private void UpdateLives()
+        {
+            Game.Lives.Refresh();
+            _livesCount.text = Game.Lives.Lives.ToString();
+            _livesTimer.text = Game.Lives.IsFull
+                ? Game.Loc.Get("lives_full")
+                : NutCrown.Data.DateKeys.FormatCountdown(Game.Lives.TimeToNextLife);
         }
 
         protected override void OnShow()
         {
             Refresh();
             _coins.SetImmediate(Game.Currency.Balance);
+            _gems.SetImmediate(Game.Gems.Balance);
+            UpdateLives();
         }
 
         public override void Relocalize()
@@ -89,6 +110,8 @@ namespace NutCrown.UI
             int current = Game.Progress.CurrentLevel;
             _play.SetText(Game.Progress.AllLevelsCompleted ? loc.Get("play") : $"{loc.Get("play")}  {current}");
             _levels.SetText(loc.Get("levels"));
+            _trophies.Label.text = loc.Get("trophies");
+            _trophies.SetBadge(Game.Achievements.UnlockedCount > 0 ? Game.Achievements.UnlockedCount.ToString() : null);
             _challenge.SetText(loc.Get("daily_challenge"));
             _challenge.SetBadge(Game.DailyChallengeAvailable ? "!" : null);
             _dayKey = NutCrown.Data.DateKeys.ToKey(Game.Clock.Now);
@@ -113,11 +136,13 @@ namespace NutCrown.UI
             // Gentle "breathing" on the play button to draw the eye.
             _play.Rect.localScale = Vector3.one * (1f + 0.025f * Mathf.Sin(_time * 3f));
             _coins.SetTarget(Game.Currency.Balance);
+            _gems.SetTarget(Game.Gems.Balance);
 
             _timerTick += Time.unscaledDeltaTime;
             if (_timerTick >= 0.25f)
             {
                 _timerTick = 0f;
+                UpdateLives();
                 // A new day renews the challenge: refresh badges as well as the timer.
                 if (NutCrown.Data.DateKeys.ToKey(Game.Clock.Now) != _dayKey) Refresh();
                 else UpdateChallengeTimer();

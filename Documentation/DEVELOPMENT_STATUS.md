@@ -31,6 +31,13 @@ All code, configuration and documentation for phases 1 to 10 have been written. 
 | AdMob provider (`NUTCROWN_ADMOB`) | High. Never compiled. The plugin is not installed | Follow ANDROID_RELEASE_GUIDE.md section 4 |
 | Real ads, consent (UMP) | **Not implemented or tested.** Only simulated test ads work | Needs an AdMob account, plugin and IDs |
 
+## Rewards update (17 Dec 2026)
+- Gems (second currency): +1 for a first 3-star clear, +2 per daily challenge, +5 on day 7 of the daily streak, +2 from the treasure chest, plus achievement rewards. Capped at 999,999; every grant uses a claim key so it can't be paid twice.
+- Lives: max 9, one regenerates every hour (also while the app is closed). A life is lost when a level reaches GAME OVER (tutorial levels are free). At 0 lives the Lives popup opens: refill all for 6 gems, or +1 life from a rewarded ad (simulated test ad).
+- Treasure chest every 5 levels: +50 coins and +2 gems, shown on the victory card.
+- 10 achievements (levels, stars, perfect clears, streaks, daily challenge) with gem rewards, a Trophies screen and unlock toasts.
+- Save format v3 (v2 saves migrate to 0 gems and 9 lives). Logic covered by LivesGemsAchievementTests (46/46 pass); the new UI is compile-checked in the cloud and still needs a look on a device.
+
 ## Completed by phase
 
 1. **Architecture:** folder structure, assembly definitions (`NutCrown.Logic` with no engine references, `NutCrown.Runtime`, `NutCrown.Editor`, tests), composition root, ScriptableObject configs.

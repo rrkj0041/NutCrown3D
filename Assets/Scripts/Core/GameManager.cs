@@ -25,6 +25,9 @@ namespace NutCrown.Core
         public PlayerData Data => Save.Data;
         public IClock Clock { get; private set; }
         public CurrencyManager Currency { get; private set; }
+        public GemManager Gems { get; private set; }
+        public LivesManager Lives { get; private set; }
+        public AchievementManager Achievements { get; private set; }
         public RewardManager Rewards { get; private set; }
         public DailyRewardManager Daily { get; private set; }
         public LevelProgressManager Progress { get; private set; }
@@ -45,6 +48,7 @@ namespace NutCrown.Core
         public bool IsDailyChallenge { get; private set; }
         public LevelResult LastResult { get; private set; }
         private DateTime _challengeDate;
+        private bool _lifeTakenThisAttempt;
 
         public struct Services
         {
@@ -77,8 +81,13 @@ namespace NutCrown.Core
 
             Currency = new CurrencyManager(Data, Config.Economy);
             Currency.Changed += SaveSoon;
-            Rewards = new RewardManager(Currency, Config.Economy);
-            Daily = new DailyRewardManager(Data, Currency, Config.Economy, Clock);
+            Gems = new GemManager(Data, Config.Economy);
+            Gems.Changed += SaveSoon;
+            Lives = new LivesManager(Data, Config.Economy, Clock);
+            Lives.Changed += SaveSoon;
+            Achievements = new AchievementManager(Data, Gems);
+            Rewards = new RewardManager(Currency, Config.Economy, Gems);
+            Daily = new DailyRewardManager(Data, Currency, Config.Economy, Clock, Gems);
             Progress = new LevelProgressManager(Data, LevelManager.LevelCount);
             Progress.Changed += SaveSoon;
             Hints = new HintManager(Puzzle, Currency, Config.Economy);
@@ -181,9 +190,70 @@ namespace NutCrown.Core
                 UI.Toast("Level unavailable");
                 return;
             }
+            if (!data.Spec.IsTutorial && !HasLifeOrPrompt()) return;
             IsDailyChallenge = false;
             StartLevel(data);
         }
+
+        /// <summary>True if a life is available; otherwise opens the lives popup.</summary>
+        private bool HasLifeOrPrompt()
+        {
+            if (Lives.Lives > 0) return true;
+            UI.OpenPopup(UI.LivesPopup);
+            return false;
+        }
+
+        public void OpenLives() => UI.OpenPopup(UI.LivesPopup);
+        public void OpenAchievements() => UI.OpenPopup(UI.Achievements);
+
+        public bool RefillLivesWithGems()
+        {
+            if (Lives.IsFull) return false;
+            if (Gems.Spend(Config.Economy.RefillLivesGemCost, GemSpendReason.RefillLives) != TransactionResult.Ok)
+            {
+                UI.Toast(Loc.Get("not_enough_gems"));
+                return false;
+            }
+            Lives.RefillFull();
+            Audio.Play(Sfx.Star);
+            UI.Toast(Loc.Get("lives_refilled"));
+            RefreshMenus();
+            return true;
+        }
+
+        public void WatchAdForLife(Action<bool> done)
+        {
+            if (Lives.IsFull || !Ads.CanShowRewarded)
+            {
+                if (!Ads.CanShowRewarded) UI.Toast(Loc.Get("ad_unavailable"));
+                done?.Invoke(false);
+                return;
+            }
+            Ads.ShowRewarded(earned =>
+            {
+                if (earned) Lives.Add(1);
+                RefreshMenus();
+                done?.Invoke(earned);
+            });
+        }
+
+        /// <summary>Pays out achievements reached since the last check and announces them.</summary>
+        public void CheckAchievements()
+        {
+            var unlocked = Achievements.CheckAndGrant();
+            float delay = 0f;
+            foreach (Achievement a in unlocked)
+            {
+                string text = $"{Loc.Get("achievement_unlocked")} {AchievementTitle(a)}  +{a.Gems} {Loc.Get("gems")}";
+                if (delay <= 0f) UI.Toast(text, 2.5f);
+                else StartCoroutine(Tween.Delay(delay, () => UI.Toast(text, 2.5f)));
+                delay += 2.6f;
+            }
+            if (unlocked.Count > 0) RefreshMenus();
+        }
+
+        public string AchievementTitle(Achievement a) =>
+            a.TitleKey == "ach_challenge" ? Loc.Get(a.TitleKey) : Loc.Format(a.TitleKey, a.Target);
 
         public bool DailyChallengeAvailable => Data.DailyChallengeLastCompletedDate != DateKeys.ToKey(Clock.Now);
 
@@ -197,6 +267,7 @@ namespace NutCrown.Core
                 UI.Toast(Loc.Get("challenge_done"));
                 return;
             }
+            if (!HasLifeOrPrompt()) return;
             _challengeDate = Clock.Now.Date;
             LevelData data = Levels.GetDailyChallenge(_challengeDate);
             IsDailyChallenge = true;
@@ -211,6 +282,7 @@ namespace NutCrown.Core
                 UI.Toast("Level unavailable");
                 return;
             }
+            _lifeTakenThisAttempt = false;
             UI.Transition(() =>
             {
                 UI.CloseAllPopups();
@@ -234,6 +306,7 @@ namespace NutCrown.Core
         {
             if (States.Current != GameState.Playing && States.Current != GameState.Failed) return;
             Puzzle.Restart();
+            _lifeTakenThisAttempt = false;
             UI.Gameplay.Refresh();
         }
 
@@ -285,6 +358,7 @@ namespace NutCrown.Core
             {
                 string key = DateKeys.ToKey(_challengeDate);
                 if (Rewards.GrantDailyChallenge(key) == TransactionResult.Ok) result.ChallengeCoins = Config.Economy.DailyChallengeReward;
+                result.ChallengeGems = Rewards.GrantDailyChallengeGems(key);
                 Data.DailyChallengeLastCompletedDate = key;
             }
             else
@@ -304,6 +378,7 @@ namespace NutCrown.Core
             CameraDirector.SetShot(CameraShot.Showcase);
             Showcase.Celebrate();
             UI.Victory.Present(result);
+            StartCoroutine(Tween.Delay(2.4f, CheckAchievements));
         }
 
         public void ContinueAfterVictory()
@@ -361,6 +436,13 @@ namespace NutCrown.Core
         {
             if (States.Current != GameState.Playing) return;
             States.Set(GameState.Failed);
+            // Game over costs one life (tutorial levels are free), at most once per attempt.
+            bool tutorial = !IsDailyChallenge && Puzzle.Session != null && Puzzle.Session.Level.Spec.IsTutorial;
+            if (!tutorial && !_lifeTakenThisAttempt && Lives.TryConsume())
+            {
+                _lifeTakenThisAttempt = true;
+                UI.Toast(Loc.Get("life_lost"));
+            }
             UI.OpenPopup(UI.Failed);
         }
 

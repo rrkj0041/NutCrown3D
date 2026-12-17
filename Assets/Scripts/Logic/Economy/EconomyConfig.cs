@@ -17,6 +17,22 @@ namespace NutCrown.Economy
         /// <summary>Upper bound of a single legitimate grant per source (transaction validation).</summary>
         public int MaxSingleGrant = 1000;
 
+        // Gems
+        public int GemsForThreeStars = 1;
+        public int DailyChallengeGems = 2;
+        /// <summary>Extra gems on the last day of the daily-reward streak.</summary>
+        public int DailyStreakFinalDayGems = 5;
+        public int MaxSingleGemGrant = 50;
+
+        // Treasure chests (every N levels, first completion)
+        public int ChestEveryLevels = 5;
+        public int ChestCoins = 50;
+        public int ChestGems = 2;
+
+        // Lives
+        public int LifeRegenSeconds = 3600;
+        public int RefillLivesGemCost = 6;
+
         public int GetDailyReward(int streakDay)
         {
             if (DailyRewards == null || DailyRewards.Length == 0) return 0;

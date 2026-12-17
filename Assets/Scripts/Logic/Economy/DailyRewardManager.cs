@@ -21,14 +21,22 @@ namespace NutCrown.Economy
         private readonly CurrencyManager _currency;
         private readonly EconomyConfig _config;
         private readonly IClock _clock;
+        private readonly GemManager _gems;
 
-        public DailyRewardManager(PlayerData data, CurrencyManager currency, EconomyConfig config, IClock clock)
+        /// <summary>Gems granted by the last successful <see cref="Claim"/> (final streak day bonus).</summary>
+        public int LastClaimGems { get; private set; }
+
+        public DailyRewardManager(PlayerData data, CurrencyManager currency, EconomyConfig config, IClock clock, GemManager gems = null)
         {
             _data = data;
             _currency = currency;
             _config = config;
             _clock = clock;
+            _gems = gems;
         }
+
+        /// <summary>Gems the next claim adds (only on the last day of the streak).</summary>
+        public int NextRewardGems => _gems != null && NextStreakDay == _config.DailyRewards.Length ? _config.DailyStreakFinalDayGems : 0;
 
         private bool TryGetLastClaim(out DateTime last) => DateKeys.TryParse(_data.DailyRewardLastClaimDate, out last);
 
@@ -77,6 +85,10 @@ namespace NutCrown.Economy
             }
             _data.DailyRewardStreak = day;
             _data.DailyRewardLastClaimDate = DateKeys.ToKey(today);
+            LastClaimGems = 0;
+            if (_gems != null && day == _config.DailyRewards.Length && _config.DailyStreakFinalDayGems > 0 &&
+                _gems.Earn(_config.DailyStreakFinalDayGems, GemSource.DailyReward, key + ":gems") == TransactionResult.Ok)
+                LastClaimGems = _config.DailyStreakFinalDayGems;
             return DailyClaimResult.Ok;
         }
     }

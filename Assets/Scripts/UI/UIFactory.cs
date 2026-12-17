@@ -320,6 +320,46 @@ namespace NutCrown.UI
             return counter;
         }
 
+        /// <summary>Like <see cref="CoinPill"/> but with any icon (used for the gem balance).</summary>
+        public static CoinCounter IconPill(Transform parent, Vector2 anchor, Vector2 position, Sprite icon, float width = 260f)
+        {
+            RectTransform rt = Rect("IconPill", parent);
+            Place(rt, anchor, position, new Vector2(width, 96f), anchor);
+            Image bg = Image(rt, "Bg", TextureFactory.RoundedRect, UITheme.PanelDark, true);
+            Stretch(bg.rectTransform);
+            Image img = Image(rt, "Icon", icon, Color.white);
+            Place(img.rectTransform, new Vector2(0f, 0.5f), new Vector2(46f, 0f), new Vector2(96f, 96f));
+            TextMeshProUGUI label = Text(rt, "0", UITheme.FontBody, Color.white, TextAlignmentOptions.Right);
+            Stretch(label.rectTransform, 96f, 28f, 6f, 6f);
+            var counter = rt.gameObject.AddComponent<CoinCounter>();
+            counter.Label = label;
+            counter.CoinIcon = img.rectTransform;
+            return counter;
+        }
+
+        /// <summary>Tappable lives pill: heart with the count on it, and a timer/"Full" label.</summary>
+        public static (RectTransform root, TextMeshProUGUI count, TextMeshProUGUI timer) LivesPill(Transform parent, Vector2 anchor,
+            Vector2 position, Action onClick, float width = 280f)
+        {
+            RectTransform rt = Rect("LivesPill", parent);
+            Place(rt, anchor, position, new Vector2(width, 96f), anchor);
+            Image bg = Image(rt, "Bg", TextureFactory.RoundedRect, UITheme.PanelDark, true);
+            Stretch(bg.rectTransform);
+            var button = rt.gameObject.AddComponent<Button>();
+            button.targetGraphic = bg;
+            button.onClick.AddListener(() => onClick?.Invoke());
+            rt.gameObject.AddComponent<UIButtonFx>();
+            Image heart = Image(rt, "Heart", TextureFactory.HeartSprite, Color.white);
+            Place(heart.rectTransform, new Vector2(0f, 0.5f), new Vector2(50f, 0f), new Vector2(104f, 104f));
+            TextMeshProUGUI count = Text(heart.rectTransform, "9", 40f, Color.white);
+            Stretch(count.rectTransform, 0f, 0f, 8f, 0f);
+            count.outlineWidth = 0.25f;
+            count.outlineColor = new Color(0.5f, 0.02f, 0.1f);
+            TextMeshProUGUI timer = Text(rt, "", 34f, Color.white, TextAlignmentOptions.Center);
+            Stretch(timer.rectTransform, 100f, 14f, 6f, 6f);
+            return (rt, count, timer);
+        }
+
         /// <summary>Row of three stars; returns the star images (filled sprites toggled later).</summary>
         public static Image[] Stars(Transform parent, float size, float spacing, float middleLift = 0f)
         {

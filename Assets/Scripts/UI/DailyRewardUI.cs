@@ -115,6 +115,8 @@ namespace NutCrown.UI
             UI.FlyCoins(RectTransformUtility.WorldToScreenPoint(null, from.position), _balance, 8, () => Game.Audio.Play(Sfx.Coin), null);
             _balance.SetTarget(Game.Currency.Balance);
             Refresh();
+            if (Game.Daily.LastClaimGems > 0) UI.Toast($"+{Game.Daily.LastClaimGems} {Game.Loc.Get("gems")}!", 2.2f);
+            Game.CheckAchievements();
             Game.RefreshMenus();
         }
     }
