@@ -75,7 +75,7 @@ namespace NutCrown.Gameplay
                 // Pull back further on narrow screens so the crown always fits.
                 float aspectFix = Mathf.Clamp(0.5625f / Mathf.Max(0.3f, _camera.aspect), 1f, 1.5f);
                 rot = Quaternion.Euler(12f, 0f, 0f);
-                pos = _showcaseAnchor.position + rot * new Vector3(0f, 0f, -7.0f * aspectFix);
+                pos = _showcaseAnchor.position + rot * new Vector3(0f, 0f, -7.4f * aspectFix);
             }
             else return;
 
