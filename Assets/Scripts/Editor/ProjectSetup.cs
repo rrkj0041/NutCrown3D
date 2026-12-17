@@ -110,10 +110,27 @@ namespace NutCrown.EditorTools
 #endif
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
             if ((int)PlayerSettings.Android.minSdkVersion < 24) PlayerSettings.Android.minSdkVersion = (AndroidSdkVersions)24;
-            PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
+            // Google Play: new apps and updates must target Android 16 (API 36) from 31 Aug 2026.
+            // Pinned instead of "Auto" so a preview SDK (android-37) installed later is not picked up.
+            PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)36;
             if (PlayerSettings.Android.bundleVersionCode < 1) PlayerSettings.Android.bundleVersionCode = 1;
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, true);
             PlayerSettings.runInBackground = false;
+            ApplyAppIcon();
+        }
+
+        private const string AppIconPath = "Assets/Art/AppIcon.png";
+
+        /// <summary>Uses Assets/Art/AppIcon.png (1024x1024) as the default icon for every platform.</summary>
+        private static void ApplyAppIcon()
+        {
+            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconPath);
+            if (icon == null) { Debug.LogWarning($"[NutCrown] App icon not found at {AppIconPath}."); return; }
+#if UNITY_2021_2_OR_NEWER
+            PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
+#else
+            PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Unknown, new[] { icon });
+#endif
         }
 
         // ------------------------------------------------------------------ 2. Input
