@@ -52,12 +52,19 @@ namespace NutCrown.EditorTools
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
             if (File.Exists(MarkerPath) && File.ReadAllText(MarkerPath).Trim() == SetupVersion.ToString())
             {
-                // TMP's importer is asynchronous, so a batch-mode run can quit before it lands:
-                // keep retrying on later editor launches until the essentials exist.
                 if (!TmpEssentialsPresent()) ImportTmpEssentials();
                 return;
             }
             Run();
+        }
+
+        private static bool TmpEssentialsPresent() => File.Exists(TmpSettingsPath) || Resources.Load("TMP Settings") != null;
+
+        private static bool IsPlaceholderPackageId(string id)
+        {
+            if (string.IsNullOrEmpty(id) || id.StartsWith("com.DefaultCompany")) return true;
+            string derived = "com." + PlayerSettings.companyName.Replace(" ", "") + "." + PlayerSettings.productName.Replace(" ", "");
+            return string.Equals(id, derived, StringComparison.OrdinalIgnoreCase) && id != DefaultPackageId;
         }
 
         [MenuItem("Nut Crown/Run Project Setup", priority = 0)]
@@ -102,24 +109,11 @@ namespace NutCrown.EditorTools
             PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
 #endif
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
-            // Unity 6.3 itself requires API 25+, so this only raises older defaults.
             if ((int)PlayerSettings.Android.minSdkVersion < 24) PlayerSettings.Android.minSdkVersion = (AndroidSdkVersions)24;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
             if (PlayerSettings.Android.bundleVersionCode < 1) PlayerSettings.Android.bundleVersionCode = 1;
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, true);
             PlayerSettings.runInBackground = false;
-        }
-
-        /// <summary>
-        /// True for an id the user has not chosen: empty, Unity's "com.DefaultCompany..." template,
-        /// or the id Unity derives from company + product name (e.g. com.NutCrownStudio.NutCrown3D).
-        /// A custom id set by the user is never replaced.
-        /// </summary>
-        private static bool IsPlaceholderPackageId(string id)
-        {
-            if (string.IsNullOrEmpty(id) || id.StartsWith("com.DefaultCompany")) return true;
-            string derived = "com." + PlayerSettings.companyName.Replace(" ", "") + "." + PlayerSettings.productName.Replace(" ", "");
-            return string.Equals(id, derived, StringComparison.OrdinalIgnoreCase) && id != DefaultPackageId;
         }
 
         // ------------------------------------------------------------------ 2. Input
@@ -187,9 +181,6 @@ namespace NutCrown.EditorTools
             }
             Debug.LogWarning("[NutCrown] Please import TMP Essentials: Window > TextMeshPro > Import TMP Essential Resources.");
         }
-
-        private static bool TmpEssentialsPresent() =>
-            File.Exists(TmpSettingsPath) || Resources.Load("TMP Settings") != null;
 
         // ------------------------------------------------------------------ 5. Assets
         private static void CreateResourceAssets()

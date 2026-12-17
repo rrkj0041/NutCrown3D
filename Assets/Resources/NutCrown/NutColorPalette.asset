@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d79c3f66ba72bd4e8f7ebd567c48fa9, type: 3}
+  m_Name: NutColorPalette
+  m_EditorClassIdentifier: NutCrown.Runtime::NutCrown.Data.NutColorPalette
+  Colors:
+  - Name: Orange
+    Color: {r: 1, g: 0.52, b: 0.1, a: 1}
+  - Name: Blue
+    Color: {r: 0.16, g: 0.48, b: 1, a: 1}
+  - Name: Yellow
+    Color: {r: 1, g: 0.84, b: 0.12, a: 1}
+  - Name: Pink
+    Color: {r: 1, g: 0.38, b: 0.7, a: 1}
+  - Name: Green
+    Color: {r: 0.22, g: 0.82, b: 0.3, a: 1}
+  - Name: Purple
+    Color: {r: 0.6, g: 0.3, b: 0.96, a: 1}
+  - Name: Red
+    Color: {r: 0.94, g: 0.18, b: 0.2, a: 1}
+  - Name: Teal
+    Color: {r: 0.08, g: 0.8, b: 0.8, a: 1}
+  - Name: White
+    Color: {r: 0.96, g: 0.96, b: 0.98, a: 1}
+  - Name: Lime
+    Color: {r: 0.72, g: 0.96, b: 0.16, a: 1}
+  - Name: Brown
+    Color: {r: 0.58, g: 0.36, b: 0.18, a: 1}
+  - Name: Navy
+    Color: {r: 0.2, g: 0.22, b: 0.62, a: 1}
+  NutSmoothness: 0.82
+  BoltColor: {r: 0.93, g: 0.93, b: 0.97, a: 1}
+  BoltBaseColor: {r: 0.97, g: 0.96, b: 1, a: 1}
+  BoardColor: {r: 0.36, g: 0.27, b: 0.62, a: 1}
+  GoldColor: {r: 1, g: 0.78, b: 0.22, a: 1}

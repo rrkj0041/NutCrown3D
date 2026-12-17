@@ -20,7 +20,7 @@ You do not need Android Studio for this. Unity's bundled SDK, NDK and JDK are en
 2. In Unity Hub choose **Projects > Add > Add project from disk** and pick the `NutCrown3D` folder.
 3. Click the project. If Hub reports a different editor version than `6000.3.0f1`, pick your installed 6000.3.x version and confirm. Any 6.3 patch release works.
 4. The first import takes a few minutes. When it finishes, the `ProjectSetup` editor script runs once automatically and logs `[NutCrown] Project setup complete` in the Console. It:
-   - sets the company and product name, package id `com.nutcrownstudio.nutcrown3d`, portrait orientation, Linear color space, IL2CPP and ARM64 + ARMv7 (Unity 6.3 sets the minimum to Android 7.1, API 25)
+   - sets the company and product name, package id `com.nutcrownstudio.nutcrown3d`, portrait orientation, Linear color space, IL2CPP, ARM64 + ARMv7 and min SDK 24
    - creates `Assets/Settings/NutCrown_URP.asset` and assigns it as the render pipeline
    - imports **TextMeshPro Essential Resources**
    - creates config assets in `Assets/Resources/NutCrown/` (GameConfig, LevelCatalog, NutColorPalette, SoundSettings, AdsConfig) and the materials it needs
@@ -40,7 +40,7 @@ Your save file is in `%USERPROFILE%\AppData\LocalLow\NutCrown Studio\Nut Crown 3
 
 **Window > General > Test Runner**:
 - **EditMode > Run All:** 37 tests on rules, solver, generator (all 50 levels), session, undo, stars, economy, daily rewards, ads policy and save system.
-- **PlayMode > Run All:** 4 smoke tests that boot the game, play level 1 to completion, and check invalid moves and undo. They back up and restore your save.
+- **PlayMode > Run All:** 2 smoke tests that boot the game, play level 1 to completion, and check invalid moves and undo. They back up and restore your save.
 
 ## 5. Build an APK and install it on your phone
 
@@ -76,13 +76,6 @@ Replace `<version>` with your editor folder name, for example `6000.3.2f1`. You 
   -logFile "C:\Dev\NutCrown3D\Builds\build.log"
 ```
 
-**First batch-mode run on a fresh checkout:** TextMeshPro's essentials importer is asynchronous, so a `-quit` run can exit before it finishes. Either open the project once in the editor, or import the package explicitly first:
-
-```bat
-"<editor>\Unity.exe" -batchmode -quit -projectPath "C:\Dev\NutCrown3D" ^
-  -importPackage "C:\Dev\NutCrown3D\Library\PackageCache\com.unity.ugui@<hash>\Package Resources\TMP Essential Resources.unitypackage"
-```
-
 Use `BuildAndroidAab` instead of `BuildAndroidApk` for a Play Store bundle. The command exits with code 1 if the build fails.
 
 ## 6. Windows build (optional, development only)
@@ -94,7 +87,6 @@ Choose **Windows** in Build Profiles and click **Build**. The game is designed f
 | Symptom | Fix |
 |---|---|
 | Pink objects | No render pipeline matches the materials. Run **Nut Crown > Run Project Setup**, or check that `Assets/Settings/NutCrown_URP.asset` is assigned in Project Settings > Graphics and in every Quality level. |
-| PlayMode tests time out waiting for the main menu | TMP Essentials are missing. Import them (next row). |
 | Text missing or squares | Import TMP Essential Resources (Window > TextMeshPro). |
 | Taps do nothing | Project Settings > Player > Active Input Handling must be **Input Manager (Old)** or **Both**. |
 | "Android SDK not found" | Reinstall the Android modules from Unity Hub > Installs > (gear) > Add modules. |

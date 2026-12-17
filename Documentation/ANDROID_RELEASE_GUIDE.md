@@ -2,7 +2,7 @@
 
 This guide covers what to do between "it runs on my phone" and "it is live on Google Play". Follow BUILD_GUIDE.md first.
 
-> **Status:** A debug-signed test APK has been built successfully with Unity 6000.3.30f1 (51 MB, targetSdk 36, arm64-v8a + armeabi-v7a). No release-signed build has been made, and real ads have not been integrated or tested. Everything below describes steps you need to do on your own machine and accounts.
+> **Status:** No release build has been produced or tested yet, and real ads have not been integrated or tested. Everything below describes steps you need to do on your own machine and accounts.
 
 ## 1. Identity and versioning
 
@@ -15,7 +15,7 @@ In **Project Settings > Player**:
 | Package Name | `com.nutcrownstudio.nutcrown3d` | A reverse domain you own. **It cannot change after the first upload.** |
 | Version | 1.0.0 | Bump for each release |
 | Bundle Version Code | 1 | Increase by 1 for **every** upload |
-| Minimum API Level | 25 (Android 7.1, Unity 6.3's minimum) | Keep |
+| Minimum API Level | 24 (Android 7.0) | Keep |
 | Target API Level | Automatic (highest installed) | Must meet Google Play's current requirement. Check the Play Console's "Target API level" page and install that SDK platform through Unity if needed. |
 | Scripting Backend | IL2CPP | Keep (required for 64-bit) |
 | Target Architectures | ARM64 + ARMv7 | Keep. ARM64 is mandatory |

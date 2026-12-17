@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c157e6f9c72dd247a45771a2242bf76, type: 3}
+  m_Name: LevelCatalog
+  m_EditorClassIdentifier: NutCrown.Runtime::NutCrown.Data.LevelCatalog
+  LevelCount: 50
+  GlobalSeed: 20261216
+  Bands:
+  - Label: Tutorial
+    Tier: 0
+    FirstLevel: 1
+    LastLevel: 5
+    MinColors: 2
+    MaxColors: 3
+    Capacity: 3
+    EmptyBolts: 1
+    ScatteredChance: 0
+    MinSolutionMoves: 2
+    MaxSolutionMoves: 8
+    CoinReward: 30
+    ThreeStarBonus: 10
+  - Label: Beginner
+    Tier: 0
+    FirstLevel: 6
+    LastLevel: 10
+    MinColors: 3
+    MaxColors: 4
+    Capacity: 4
+    EmptyBolts: 2
+    ScatteredChance: 0.2
+    MinSolutionMoves: 5
+    MaxSolutionMoves: 14
+    CoinReward: 30
+    ThreeStarBonus: 10
+  - Label: Easy
+    Tier: 1
+    FirstLevel: 11
+    LastLevel: 20
+    MinColors: 4
+    MaxColors: 5
+    Capacity: 4
+    EmptyBolts: 2
+    ScatteredChance: 0.3
+    MinSolutionMoves: 8
+    MaxSolutionMoves: 22
+    CoinReward: 30
+    ThreeStarBonus: 15
+  - Label: Medium
+    Tier: 2
+    FirstLevel: 21
+    LastLevel: 30
+    MinColors: 5
+    MaxColors: 6
+    Capacity: 4
+    EmptyBolts: 2
+    ScatteredChance: 0.3
+    MinSolutionMoves: 12
+    MaxSolutionMoves: 30
+    CoinReward: 35
+    ThreeStarBonus: 15
+  - Label: Advanced
+    Tier: 3
+    FirstLevel: 31
+    LastLevel: 40
+    MinColors: 6
+    MaxColors: 7
+    Capacity: 4
+    EmptyBolts: 2
+    ScatteredChance: 0.35
+    MinSolutionMoves: 16
+    MaxSolutionMoves: 40
+    CoinReward: 40
+    ThreeStarBonus: 20
+  - Label: Challenging
+    Tier: 4
+    FirstLevel: 41
+    LastLevel: 50
+    MinColors: 7
+    MaxColors: 9
+    Capacity: 4
+    EmptyBolts: 2
+    ScatteredChance: 0.35
+    MinSolutionMoves: 20
+    MaxSolutionMoves: 60
+    CoinReward: 50
+    ThreeStarBonus: 25

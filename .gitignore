@@ -21,7 +21,6 @@
 .vs/
 .idea/
 crashlytics-build.properties
-/[Mm]emoryCaptures/
 .gradle/
 *.idsig
 *.apk.meta
@@ -36,3 +35,4 @@ sysinfo.txt
 .DS_Store
 Thumbs.db
 *.tmp
+.utmp/

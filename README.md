@@ -51,7 +51,7 @@ The art and audio folders (`Assets/Art`, `Assets/Audio`, `Assets/Prefabs`) are e
 
 ## Running the tests
 
-Open **Window > General > Test Runner**. Run **EditMode** (37 logic tests) and then **PlayMode** (4 smoke tests). The PlayMode tests back up and restore your local save file.
+Open **Window > General > Test Runner**. Run **EditMode** (37 logic tests) and then **PlayMode** (2 smoke tests). The PlayMode tests back up and restore your local save file.
 
 ## Status
 
@@ -60,5 +60,3 @@ See [Documentation/DEVELOPMENT_STATUS.md](Documentation/DEVELOPMENT_STATUS.md) f
 ## License and originality
 
 The game name, rules presentation, code, generated art and generated audio are original to this project. Before publishing, replace the template privacy policy and terms in `Assets/Scripts/Core/LegalTexts.cs` and set your own URLs in the GameConfig asset.
-
-**Verified on 17 Dec 2026** with Unity 6000.3.30f1 on Windows: 0 compile errors, EditMode 37/37, PlayMode 4/4, and a 51 MB Android APK built (debug-signed). It has not yet been played on a phone.

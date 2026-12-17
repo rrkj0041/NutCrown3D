@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e60962e08d0a25846a5dfb9bbc58efd0, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: NutCrown.Runtime::NutCrown.Data.GameConfig
+  Economy:
+    StartingCoins: 100
+    HintCost: 25
+    FreeHintsOnTutorialLevels: 99
+    RewardedAdCoins: 50
+    MaxRewardedAdsPerDay: 5
+    DailyChallengeReward: 100
+    DailyRewards: 140000001e00000028000000320000003c0000005000000096000000
+    MaxSingleGrant: 1000
+  AdFrequency:
+    FirstInterstitialAfterLevel: 8
+    LevelsBetweenInterstitials: 4
+    SecondsBetweenInterstitials: 180
+    MaxRewardedPerDay: 5
+  NutMoveDuration: 0.42
+  NutLiftHeight: 0.6
+  DragThresholdPixels: 18
+  TargetFrameRate: 60
+  EnableShadows: 1
+  PrivacyPolicyUrl: 
+  TermsUrl: 

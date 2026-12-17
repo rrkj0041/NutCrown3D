@@ -1,41 +1,35 @@
 # Development Status
 
-_Last updated: 17 Dec 2026_
+_Last updated: 16 Dec 2026_
 
 ## Summary
 
-The project has been opened, compiled, tested and built on a real Windows PC with **Unity 6000.3.30f1 (6.3 LTS)** and Android Build Support. It compiles with 0 errors, all automated tests pass, and a debug-signed Android APK builds. The game has **not yet been installed and played on an Android phone**, and real ads are not integrated.
+All code, configuration and documentation for phases 1 to 10 have been written. The **game logic is built and fully tested**. The **Unity code compiles** against Unity reference assemblies. **Nothing has been run inside the Unity editor or on an Android device yet**, because the development environment (a Linux cloud container) has no Unity installation. Unity's package server and installers are not reachable from that environment.
 
 ## Verification performed
 
-| Check | Where | Result |
+| Check | How | Result |
 |---|---|---|
-| C# compile (runtime, editor, tests) | Unity 6000.3.30f1, Windows | **0 errors** |
-| ProjectSetup auto-run (URP asset, materials, configs, Main scene) | Unity 6000.3.30f1 | Worked. The TMP Essentials import did not finish in batch mode (fixed afterwards, see below) |
-| EditMode tests (rules, solver, generator, all 50 levels, session, undo, stars, economy, daily rewards, ad policy, save/migration) | Unity Test Runner, and .NET 8 + NUnit | **37 / 37 pass** |
-| PlayMode tests (boot, play level 1 to completion, invalid move + undo) | Unity Test Runner | **4 / 4 pass** (after importing TMP Essentials) |
-| Android APK build | Unity 6000.3.30f1, IL2CPP | **Succeeded:** 51.4 MB, targetSdk 36, minSdk 25, arm64-v8a + armeabi-v7a, debug keystore, about 23 minutes for the first build |
-| All 50 levels solver-proven | Test suite | Pass. Par 3 (L1) to 31 (L50) |
+| Logic unit tests (rules, solver, generator, validator, session, undo, stars, economy, daily rewards, ad policy, save/migration) | `Assets/Tests/EditMode` compiled with NUnit on .NET 8 against `Assets/Scripts/Logic` (C# 9, netstandard2.1 rules) | **37 / 37 pass** |
+| All 50 levels generate, are structurally valid and are solver-proven solvable | Part of the test suite and a dump tool | Pass. All 50 generate in about 60 ms. Par ranges from 3 moves (L1) to 31 moves (L50) |
+| Hint on the hardest level | Solver from the start state of L50 | About 5 ms |
+| Runtime scripts compile | All `Assets/Scripts` except Logic and Editor, compiled against `UnityEngine.*` 2021.3 reference DLLs and UnityEngine.UI 2020.3, with a TextMeshPro stub | 0 errors (default defines and `UNITY_ANDROID`) |
+| Editor scripts and PlayMode tests compile | Against UnityEditor reference DLLs | 0 errors |
+| Procedural UI icons and sprites | The texture generator was run outside Unity and the 34 outputs inspected visually | Look correct |
 
-### Fixes after the first real Unity run
+## Not yet verified (needs Unity 6.3 or a device)
 
-- **TMP Essentials auto-import:** TMP's importer is asynchronous, so a batch-mode `-quit` run exited before it finished, and the setup marker stopped any retry. ProjectSetup (setup version 2) now retries the import on every editor launch until `Assets/TextMesh Pro/Resources/TMP Settings.asset` exists. BUILD_GUIDE explains the `-importPackage` step for a first CI run.
-- **Package name:** the first APK used Unity's derived id `com.NutCrownStudio.NutCrown3D`, because the setup only replaced `com.DefaultCompany...` ids. Setup now also replaces the derived id with `com.nutcrownstudio.nutcrown3d`, but never replaces an id you chose yourself.
-- Both fixes were re-run in Unity 6000.3.30f1: 0 compile errors, and the rebuilt APK has package `com.nutcrownstudio.nutcrown3d`. The TMP retry path has not been exercised on a fresh checkout yet.
-
-### Build environment notes
-
-- On the development PC, the first Android builds hung while copying DLLs into `Library/Bee/PlayerScriptAssemblies`. Adding antivirus exclusions for the project folder and the Unity editor folder fixed it.
-- A batch-mode build fails right away if the same project is open in the Unity editor. Build from the editor menu (**Nut Crown > Build Android APK (test)**) or close the editor first.
-
-## Not yet verified
-
-| Area | How to verify |
-|---|---|
-| Playing on an Android phone: touch feel, frame rate, safe area, back button, haptics, audio | Install the APK on a phone (see BUILD_GUIDE section 5) |
-| Visual polish and animation timing judged by eye | Play in the editor and on a device |
-| Release-signed AAB and Play Console upload | ANDROID_RELEASE_GUIDE sections 2 to 5 |
-| AdMob provider (`NUTCROWN_ADMOB`), real ads, UMP consent | **Not implemented or tested.** Only simulated test ads work |
+| Area | Risk | How to verify |
+|---|---|---|
+| Opening the project in Unity 6.3 and `ProjectSetup` auto-run (URP asset, TMP import, scene creation) | Medium. URP setup code (`NUTCROWN_URP`) and the TMP import reflection were not compiled | Open the project and watch the Console |
+| Compiling against Unity 6.3 APIs, real TextMeshPro and URP 17 | Low to medium. Checked against 2021.3 reference DLLs only. Unity 6 may report obsolete-API warnings | Open the project. Errors would show in the Console |
+| Rendering: materials, lighting, reflections, shadows, particles, glow | Medium. Never seen on screen | Play mode |
+| Gameplay feel: animation timing, camera framing on different aspect ratios, input on touch screens | Medium | Play mode and device |
+| PlayMode smoke tests | Not run | Test Runner > PlayMode |
+| Procedural audio quality and volume balance | Not heard | Play mode |
+| Android build (Gradle, IL2CPP), haptics via JNI, safe area, back button, performance | Not built | Build And Run on a phone |
+| AdMob provider (`NUTCROWN_ADMOB`) | High. Never compiled. The plugin is not installed | Follow ANDROID_RELEASE_GUIDE.md section 4 |
+| Real ads, consent (UMP) | **Not implemented or tested.** Only simulated test ads work | Needs an AdMob account, plugin and IDs |
 
 ## Completed by phase
 
@@ -62,7 +56,7 @@ The project has been opened, compiled, tested and built on a real Windows PC wit
 
 ## Suggested next steps
 
-1. Install the APK on a phone and play through levels 1 to 10.
+1. Open in Unity 6.3, fix any compile warnings or errors, and run both test suites.
 2. Play through levels 1 to 10 and tune the animation timings in GameConfig.
 3. Build and run on a phone, then check performance and the safe area.
 4. Add the app icon, store art and final legal texts.
