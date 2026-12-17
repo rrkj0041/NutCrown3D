@@ -34,6 +34,8 @@ namespace NutCrown.Gameplay
 
         // Board
         private Transform _boardRoot;
+        private WorkshopScene _workshop;
+        private int _levelNumber;
         private readonly List<BoltController> _bolts = new List<BoltController>();
         private List<NutController>[] _stacks = new List<NutController>[0];
         private Material[] _nutMaterials;
@@ -68,6 +70,7 @@ namespace NutCrown.Gameplay
             AudioManager audio, GameConfig config, Camera cam, CameraDirector fitter)
         {
             _materials = materials;
+            _workshop = new WorkshopScene(materials);
             _palette = palette;
             _pool = pool;
             _fx = fx;
@@ -97,6 +100,7 @@ namespace NutCrown.Gameplay
             ClearBoard();
             Session = new GameSession(level);
             ElapsedSeconds = 0f;
+            _levelNumber = level.LevelNumber;
             BuildBoard(level.InitialState);
             SpawnNuts(true);
             IsRunning = true;
@@ -135,6 +139,9 @@ namespace NutCrown.Gameplay
             mr.sharedMaterial = _materials.Lit(_palette.BoardColor, 0f, 0.55f, "board");
             mr.shadowCastingMode = ShadowCastingMode.Off;
             mr.receiveShadows = true;
+
+            // Carpenter's workshop around the board; its look changes with the level number.
+            _workshop.Build(_boardRoot, _levelNumber, width, depth);
 
             for (int i = 0; i < count; i++)
             {

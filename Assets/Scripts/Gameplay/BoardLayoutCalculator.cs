@@ -6,8 +6,8 @@ namespace NutCrown.Gameplay
     public static class BoardLayoutCalculator
     {
         // Generous gaps so bolts and nuts read clearly on a phone (bolt base is ~1.24 wide).
-        public const float SpacingX = 1.8f;
-        public const float SpacingZ = 2.15f;
+        public const float SpacingX = 1.9f;
+        public const float SpacingZ = 2.6f;   // deep enough that front nuts don't hide the row behind
         public const int MaxPerRow = 3;
 
         public static Vector3[] Compute(int count, out float boardWidth, out float boardDepth)

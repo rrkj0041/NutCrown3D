@@ -27,7 +27,8 @@ namespace NutCrown.Visuals
 
             var anchor = new GameObject("CameraAnchor").transform;
             anchor.SetParent(transform, false);
-            anchor.localPosition = new Vector3(0f, 1.2f, 0f);
+            // Aim slightly above the crown so it sits below the menu title.
+            anchor.localPosition = new Vector3(0f, 1.45f, 0f);
             Anchor = anchor;
 
             // Rays behind the crown.
