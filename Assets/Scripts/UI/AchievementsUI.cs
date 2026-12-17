@@ -32,7 +32,7 @@ namespace NutCrown.UI
             UIFactory.Stretch(dim.rectTransform, -200f, -200f, -200f, -200f);
             dim.raycastTarget = true;
 
-            _gems = UIFactory.IconPill(Root, new Vector2(0f, 1f), new Vector2(40f, -40f), TextureFactory.GemSprite);
+            _gems = UIFactory.IconPill(Root, new Vector2(0f, 1f), new Vector2(356f, -40f), TextureFactory.GemSprite, 220f);
 
             IReadOnlyList<Achievement> all = Game.Achievements.All;
             const float rowH = 108f;

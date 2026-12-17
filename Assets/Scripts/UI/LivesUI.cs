@@ -31,7 +31,7 @@ namespace NutCrown.UI
             UIFactory.Stretch(dim.rectTransform, -200f, -200f, -200f, -200f);
             dim.raycastTarget = true;
 
-            _gems = UIFactory.IconPill(Root, new Vector2(0f, 1f), new Vector2(40f, -40f), TextureFactory.GemSprite);
+            _gems = UIFactory.IconPill(Root, new Vector2(0f, 1f), new Vector2(356f, -40f), TextureFactory.GemSprite, 220f);
 
             RectTransform panel = UIFactory.Panel(Root, new Vector2(880f, 1080f), UITheme.PanelTop, UITheme.PanelBottom);
             UIFactory.Place(panel, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(880f, 1080f));

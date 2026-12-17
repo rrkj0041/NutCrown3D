@@ -288,7 +288,7 @@ namespace NutCrown.UI
             if (!string.IsNullOrEmpty(caption))
             {
                 handle.Label = Text(rt, caption, UITheme.FontSmall, Color.white);
-                handle.Label.outlineWidth = 0.2f;
+                handle.Label.outlineWidth = 0.32f;
                 handle.Label.outlineColor = UITheme.Outline;
                 Place(handle.Label.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, -34f), new Vector2(diameter * 1.6f, 50f));
             }

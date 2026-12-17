@@ -147,6 +147,8 @@ namespace NutCrown.Core
             States.Set(GameState.MainMenu);
             CameraDirector.SetShot(CameraShot.Showcase, true);
             UI.ShowScreen(UI.MainMenu);
+            // Pays out achievements already reached (e.g. progress made before an update added them).
+            StartCoroutine(Tween.Delay(1.2f, CheckAchievements));
         }
 
         public void OpenLevelSelect()
@@ -204,7 +206,11 @@ namespace NutCrown.Core
         }
 
         public void OpenLives() => UI.OpenPopup(UI.LivesPopup);
-        public void OpenAchievements() => UI.OpenPopup(UI.Achievements);
+        public void OpenAchievements()
+        {
+            CheckAchievements();
+            UI.OpenPopup(UI.Achievements);
+        }
 
         public bool RefillLivesWithGems()
         {
@@ -253,7 +259,9 @@ namespace NutCrown.Core
         }
 
         public string AchievementTitle(Achievement a) =>
-            a.TitleKey == "ach_challenge" ? Loc.Get(a.TitleKey) : Loc.Format(a.TitleKey, a.Target);
+            a.TitleKey == "ach_challenge" ? Loc.Get(a.TitleKey)
+            : a.TitleKey == "ach_levels" && a.Target == 1 ? Loc.Get("ach_first_level")
+            : Loc.Format(a.TitleKey, a.Target);
 
         public bool DailyChallengeAvailable => Data.DailyChallengeLastCompletedDate != DateKeys.ToKey(Clock.Now);
 

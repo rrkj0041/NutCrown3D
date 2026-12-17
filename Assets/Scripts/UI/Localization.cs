@@ -74,6 +74,7 @@ namespace NutCrown.UI
             { "ach_stars",       new[] { "Collect {0} stars", "Consigue {0} estrellas", "Gagne {0} étoiles", "Sammle {0} Sterne", "Ganhe {0} estrelas" } },
             { "ach_perfect",     new[] { "3 stars on {0} levels", "3 estrellas en {0} niveles", "3 étoiles sur {0} niveaux", "3 Sterne in {0} Leveln", "3 estrelas em {0} níveis" } },
             { "ach_streak",      new[] { "{0}-day login streak", "Racha de {0} días", "Série de {0} jours", "{0} Tage in Folge", "Sequência de {0} dias" } },
+            { "ach_first_level", new[] { "Complete your first level", "Completa tu primer nivel", "Termine ton premier niveau", "Schaffe dein erstes Level", "Complete seu primeiro nível" } },
             { "ach_challenge",   new[] { "Win a Daily Challenge", "Gana un reto diario", "Gagne un défi du jour", "Gewinne ein Tagesrätsel", "Vença um desafio diário" } },
             { "trophies",        new[] { "Trophies", "Trofeos", "Trophées", "Trophäen", "Troféus" } },
             { "press_back",      new[] { "Press back again to exit", "Pulsa atrás otra vez para salir", "Appuie encore pour quitter", "Nochmal drücken zum Beenden", "Toque voltar de novo para sair" } },
